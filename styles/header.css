@@ -1,0 +1,38 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5rem;
+  padding-inline: 1.5rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__title {
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  letter-spacing: 0.14rem;
+}
+
+.header__theme {
+  display: flex;
+}
+
+.header__theme-light {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--black-primary);
+  background: transparent;
+  border-radius: 50%;
+  transition: background-color 150ms ease;
+}
+
+.header__theme-light:hover {
+  background-color: rgb(28 28 30 / 0.08);
+}
+
+.header__theme-light:focus-visible {
+  outline: 2px solid var(--green-primary);
+  outline-offset: 2px;
+}

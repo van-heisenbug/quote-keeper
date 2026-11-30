@@ -1,15 +1,88 @@
 .random-quote-container {
   display: flex;
   flex-direction: column;
-  row-gap: 1rem;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green-primary);
+  border-radius: var(--radius);
+}
+
+.random-quote__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--green-primary);
 }
 
 .random-quote {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
   font-style: italic;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.random-quote__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.random-quote__meta span {
+  font-weight: 600;
+  color: var(--black-primary);
+}
+
+.random-quote__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.random-quote__btn,
+.random-quote__add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-weight: 600;
+  color: var(--white-primary);
+  border-radius: 8px;
+  transition: filter 150ms ease;
 }
 
 .random-quote__btn {
-  padding: 1rem 2rem;
   background-color: var(--black-primary);
-  color: var(--white-primary);
+}
+
+.random-quote__add-btn {
+  background-color: var(--green-primary);
+}
+
+.random-quote__btn:hover,
+.random-quote__add-btn:hover {
+  filter: brightness(1.15);
+}
+
+.random-quote__btn:focus-visible,
+.random-quote__add-btn:focus-visible {
+  outline: 2px solid var(--green-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .random-quote-container {
+    padding: 1.25rem;
+  }
+
+  .random-quote__btn,
+  .random-quote__add-btn {
+    flex: 1 1 100%;
+  }
 }

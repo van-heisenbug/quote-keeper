@@ -1,0 +1,67 @@
+.modal {
+  width: min(calc(100% - 2rem), 32rem);
+  max-height: 85vh;
+  max-height: 85dvh;
+  background: transparent;
+  border: none;
+  margin: auto;
+}
+
+.modal::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.modal[open] {
+  animation: modal-in 150ms ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  background-color: var(--white-primary);
+  border-radius: var(--radius);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.4);
+}
+
+.modal__control {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0.5rem 0;
+}
+
+.modal__close-btn {
+  padding: 0.25rem;
+  color: var(--black-primary);
+  border-radius: 50%;
+}
+
+.modal__close-btn:hover {
+  color: var(--green-primary);
+  scale: 1.1;
+}
+
+.modal__content {
+  padding: 0.5rem 1.5rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Stop the page behind from scrolling while a modal is open */
+body:has(.modal[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal[open] {
+    animation: none;
+  }
+}

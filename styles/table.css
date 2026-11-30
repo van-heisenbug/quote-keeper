@@ -1,22 +1,242 @@
-.table-container {
-  padding: 2rem;
+.quote-table-container {
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.quote-table__title {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.25rem;
 }
 
 .quote-table {
-  border-collapse: collapse;
   width: 100%;
+  text-align: left;
+  border-collapse: collapse;
 }
 
 .quote-table thead {
-  background-color: var(--pink-primary);
   color: var(--white-primary);
+  background-color: var(--green-primary);
 }
 
-.quote-table thead th {
-  padding: 1rem;
+.quote-table th {
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
-.quote-table tbody td {
-  border-bottom: 1px solid var(--black-primary);
-  padding-block: 1rem;
+.quote-table td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--line);
+}
+
+.quote-table tbody tr:hover {
+  background-color: rgb(227 9 103 / 0.05);
+}
+
+/* Column tweaks (these rely on data-label on each td) */
+.quote-table td[data-label="ID"] {
+  max-width: 7rem;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quote-table td[data-label="Quote"] {
+  min-width: 16rem;
+  font-style: italic;
+}
+
+.quote-table td[data-label="Date Added"] {
+  white-space: nowrap;
+}
+
+/* Actions column */
+.quote-table th:last-child,
+.quote-table__action {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.quote-table__edit-btn,
+.quote-table__trash-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--muted);
+  background: transparent;
+  border-radius: 8px;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.quote-table__edit-btn:hover,
+.quote-table__trash-btn:hover {
+  color: var(--green-primary);
+  background-color: rgb(227 9 103 / 0.08);
+}
+
+.quote-table__edit-btn:focus-visible,
+.quote-table__trash-btn:focus-visible {
+  outline: 2px solid var(--green-primary);
+  outline-offset: 2px;
+}
+
+/* Phones: each row becomes a card, labelled by data-label */
+@media (max-width: 700px) {
+  .quote-table,
+  .quote-table tbody,
+  .quote-table tr {
+    display: block;
+  }
+
+  .quote-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .quote-table tr {
+    padding: 0.5rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .quote-table td {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-top: 0;
+  }
+
+  .quote-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .quote-table td[data-label="ID"],
+  .quote-table td[data-label="Quote"] {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .quote-table .quote-table__action {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .quote-table .quote-table__action::before {
+    content: none;
+  }
+}
+
+/* ---------- Search, filter, sort ---------- */
+
+/* Move this one to main.css if you don't already have a .sr-only rule */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.quote-table__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 1.5rem 0.75rem;
+}
+
+.quote-table__search {
+  position: relative;
+  flex: 1 1 16rem;
+}
+
+.quote-table__search svg {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  color: var(--muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.quote-table__search input,
+.quote-table__select select {
+  height: 2.75rem;
+  font: inherit;
+  color: var(--black-primary);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.quote-table__search input {
+  width: 100%;
+  padding-inline: 2.5rem 0.75rem;
+}
+
+.quote-table__search input::placeholder {
+  color: var(--muted);
+}
+
+.quote-table__select {
+  flex: 0 1 12rem;
+}
+
+.quote-table__select select {
+  width: 100%;
+  padding-inline: 0.75rem 2.25rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231c1c1e' stroke-opacity='0.65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+
+.quote-table__search input:focus-visible,
+.quote-table__select select:focus-visible {
+  border-color: var(--green-primary);
+  outline: 2px solid var(--green-primary);
+  outline-offset: 1px;
+}
+
+.quote-table__count {
+  padding: 0 1.5rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.quote-table__empty {
+  padding: 2rem 1.5rem;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .quote-table__toolbar {
+    padding-inline: 1rem;
+  }
+
+  .quote-table__select {
+    flex: 1 1 10rem;
+  }
+
+  .quote-table__count {
+    padding-inline: 1rem;
+  }
 }

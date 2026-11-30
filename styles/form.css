@@ -1,25 +1,102 @@
 .form-container {
+  width: min(100%, 28rem);
   padding: 1rem;
+  margin-inline: auto;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  row-gap: 1rem;
+  row-gap: 1.5rem;
+}
+
+.form__title {
+  text-align: center;
+  padding-block-end: 1rem;
+  color: var(--green-primary);
+  font-weight: bold;
 }
 
 .form__control {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
 
 .form__control input {
-  padding-block: 1rem;
+  padding-block: 1.25rem 0.5rem;
+  font: inherit;
+  font-size: 1rem; /* 16px or more stops iPhones zooming in on focus */
+  line-height: 1.5;
+  color: var(--black-primary);
+  background: transparent;
+  border: 0;
   border-bottom: 2px solid var(--black-primary);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.form__control input:focus {
+  border-bottom-color: var(--green-primary);
+}
+
+/* The label starts where the input text would be */
+.form__control label {
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  line-height: 1.5;
+  opacity: 0.65;
+  pointer-events: none; /* clicks pass through to the input */
+  transform-origin: top left;
+  transition:
+    transform 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+/* It floats up when the input is focused OR has text in it */
+.form__control:focus-within label,
+.form__control:has(input:not(:placeholder-shown)) label {
+  opacity: 1;
+  transform: translateY(-1.1rem) scale(0.75);
+}
+
+.form__control:focus-within label {
+  color: var(--green-primary);
 }
 
 .form__submit-btn {
+  width: 100%;
   padding: 1rem 2rem;
-  background-color: var(--pink-primary);
+  font: inherit;
   color: var(--white-primary);
+  cursor: pointer;
+  background-color: var(--green-primary);
+  border: 0;
+  border-radius: 4px;
+}
+
+.form__submit-btn:hover {
+  filter: brightness(1.1);
+}
+
+.form__submit-btn:focus-visible {
+  outline: 2px solid var(--black-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 600px) {
+  .form__submit-btn {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form__control label,
+  .form__control input {
+    transition: none;
+  }
 }
