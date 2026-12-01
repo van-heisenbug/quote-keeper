@@ -1,5 +1,13 @@
-function FormController() {
-  const init = () => {};
+import form from "../view/form.js";
 
-  return { init };
+function FormController() {
+  const init = () => {
+    if (form.getIsCreated) {
+      // Attach the listener
+    }
+  };
+
+  const destroy = () => {};
+
+  return { init, destroy };
 }

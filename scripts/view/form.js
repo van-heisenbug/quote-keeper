@@ -1,8 +1,16 @@
 //
 function Form() {
-  const validateForm = () => {};
+  let isCreated = false;
 
-  const createForm = ({ quote, author, source } = {}, purpose) => {
+  const getIsCreated = () => isCreated;
+
+  // Can't find a better name
+  const purge = () => {
+    isCreated = false;
+  };
+
+  // The object param with fallback allows me to call createForm with or without args passed
+  const createForm = ({ valueToRender = {}, purpose } = {}) => {
     const fragment = document.createDocumentFragment();
 
     const formTitle = document.createElement("p");
@@ -26,7 +34,7 @@ function Form() {
     quoteInput.id = "quote";
     quoteInput.placeholder = " ";
     quoteInput.autocomplete = "off";
-    quoteInput.value = quote ? quote : "";
+    quoteInput.value = valueToRender.quote ? valueToRender.quote : "";
 
     quoteFormControl.append(quoteLabel, quoteInput);
 
@@ -40,7 +48,7 @@ function Form() {
     authorInput.id = "author";
     authorInput.placeholder = " ";
     authorInput.autocomplete = "off";
-    authorInput.value = author ? author : "";
+    authorInput.value = valueToRender.author ? valueToRender.author : "";
 
     authorFormControl.append(authorLabel, authorInput);
 
@@ -54,7 +62,7 @@ function Form() {
     sourceInput.id = "source";
     sourceInput.placeholder = " ";
     sourceInput.autocomplete = "off";
-    sourceInput.value = source ? source : "";
+    sourceInput.value = valueToRender.source ? valueToRender.source : "";
 
     sourceFormControl.append(sourceLabel, sourceInput);
 
@@ -76,11 +84,16 @@ function Form() {
     formContainer.append(formTitle, form);
     fragment.appendChild(formContainer);
 
+    // Set created state
+    isCreated = true;
+
     return fragment;
   };
 
   return {
     createForm,
+    purge,
+    getIsCreated,
   };
 }
 

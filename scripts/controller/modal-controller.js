@@ -1,5 +1,6 @@
 import modal from "../view/modal.js";
 import modalDom from "../view/modal-dom.js";
+import form from "../view/form.js";
 
 function ModalController() {
   let currentContentType = null;
@@ -10,6 +11,7 @@ function ModalController() {
       if (e.target === modalDom.modal) {
         if (currentContentType === "form") {
           checkFormBeforeClosing();
+          // Destroy form listeners TODO
         }
       }
 
@@ -17,6 +19,7 @@ function ModalController() {
       if (e.target.closest("button") && e.target.closest(".modal__close-btn")) {
         if (currentContentType === "form") {
           checkFormBeforeClosing();
+          // Destroy form listeners TODO
         }
       }
     });
@@ -27,17 +30,20 @@ function ModalController() {
       // TODO - Pressing ESCP more than once closes the modal - BUGGGGG
       if (currentContentType === "form") {
         checkFormBeforeClosing();
+        // Destroy form listeners TODO
       }
     });
 
+    // Fires when a modal is open/active
     modalDom.modal.addEventListener("toggle", (e) => {
       if (e.newState !== "open") return;
 
-      // If modal is open, assign its current content type
+      // If modal is open, assign its current content type to the controller's state
       currentContentType = modal.getContentType();
     });
   };
 
+  // TODO - I think this goes to either the form component or to modal component
   function checkFormBeforeClosing() {
     // Shallow copying nodelist to an array
     const inputFields = [...modalDom.modal.querySelectorAll("input")];
@@ -58,6 +64,7 @@ function ModalController() {
 
     // Only close if inputs are all empty or user confirmed to close
     modal.close();
+    form.purge(); // TODO - Will review if this is useful
   }
 
   return {

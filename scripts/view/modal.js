@@ -3,9 +3,13 @@ import modalDom from "./modal-dom.js";
 function Modal() {
   let _contentType = null;
 
-  const open = (contentToRender, contentType) => {
+  const open = ({ contentToRender, contentType } = {}) => {
     if (!contentToRender) {
-      throw new Error("Modal requires a contentToRender!");
+      throw new Error("Please pass a contentToRender!");
+    }
+
+    if (!contentType) {
+      throw new Error("Please pass the contentType to render!");
     }
 
     modalDom.modalContent.replaceChildren(contentToRender); // Removes previous content and append new contentToRender
