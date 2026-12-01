@@ -1,5 +1,5 @@
 //
-function QuoteForm() {
+function Form() {
   const validateForm = () => {};
 
   const createForm = ({ quote, author, source } = {}, purpose) => {
@@ -13,7 +13,6 @@ function QuoteForm() {
     formContainer.classList.add("form-container");
 
     const form = document.createElement("form");
-    form.action = "/";
     form.classList.add("form");
     form.id = "form";
 
@@ -62,7 +61,7 @@ function QuoteForm() {
     const submitBtnFormControl = document.createElement("div");
     submitBtnFormControl.classList.add("form__control");
     const submitBtn = document.createElement("button");
-    submitBtn.type = "button";
+    submitBtn.type = "submit"; // Keeping type=submit so "Enter" fires the same click event
     submitBtn.classList.add("form__submit-btn");
     submitBtn.id = "form__submit-btn";
     submitBtn.textContent = "Submit";
@@ -85,6 +84,6 @@ function QuoteForm() {
   };
 }
 
-const quoteForm = QuoteForm();
+const form = Form();
 
-export default quoteForm;
+export default form;
