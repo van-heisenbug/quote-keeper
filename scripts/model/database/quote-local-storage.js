@@ -5,26 +5,24 @@
  */
 
 function QuoteLocalStorage() {
-  const retrieve = (key) => {
+  const LOCAL_STORAGE_KEY = "QUOTE-KEEPER";
+
+  // TODO - I am intentionally doing this so I will remember to always async await fresh data first
+  let currentQuoteRecord;
+
+  const getCurrentQuoteRecord = () => structuredClone(currentQuoteRecord);
+
+  const retrieve = () => {
     try {
       // Fetch
-      const rawQuotes = localStorage.getItem(key);
+      const parsedQuotes =
+        JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY)) || [];
 
-      // Null check
-      if (rawQuotes === null) {
-        return [];
+      if (parsedQuotes.length === 0) {
+        currentQuoteRecord = [];
       }
 
-      // Parse to JS
-      const parsedQuotes = JSON.parse(rawQuotes);
-
-      // Array check
-      if (!Array.isArray(parsedQuotes)) {
-        throw new TypeError("Stored quotes must be an array.");
-      }
-
-      // return
-      return parsedQuotes;
+      currentQuoteRecord = parsedQuotes;
     } catch (error) {
       throw new Error("Unable to retrieve from Local Storage.", {
         cause: error, // To preserve the original error object when propagated
@@ -32,19 +30,37 @@ function QuoteLocalStorage() {
     }
   };
 
-  const update = (key, value) => {
-    // Serialize to JSON strings
-    const serializedQuotes = JSON.stringify(value);
+  const save = (quoteEntry) => {
+    if (!isValidObject(quoteEntry)) {
+      throw new TypeError("quoteEntry must be a valid Object!");
+    }
 
-    localStorage.setItem(key, serializedQuotes);
+    // I am intentionally doing this so I will remember to always async await fresh data first
+    if (!currentQuoteRecord) {
+      throw new Error(
+        "You are trying to add new quote entry. However, you haven't fetched fresh data from database yet!",
+      );
+    }
+
+    currentQuoteRecord.push(quoteEntry);
+
+    const serializedQuoteRecord = JSON.stringify(currentQuoteRecord);
+
+    localStorage.setItem(LOCAL_STORAGE_KEY, serializedQuoteRecord);
   };
 
-  const removeAllQuotes = (key) => localStorage.removeItem(key);
+  const removeAllQuotes = () => localStorage.removeItem(LOCAL_STORAGE_KEY);
+
+  /* HELPER */
+  function isValidObject(value) {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+  }
 
   return {
     retrieve,
-    update,
+    save,
     removeAllQuotes,
+    getCurrentQuoteRecord,
   };
 }
 

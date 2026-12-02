@@ -49,6 +49,7 @@ function Form() {
     quoteInput.id = "quote";
     quoteInput.placeholder = " ";
     quoteInput.autocomplete = "off";
+    quoteInput.maxLength = "150";
     quoteInput.value = valueToRender.quote ? valueToRender.quote : "";
     const quoteInputWarning = document.createElement("small");
     quoteInputWarning.textContent = "This field is required!";
@@ -66,6 +67,7 @@ function Form() {
     authorInput.id = "author";
     authorInput.placeholder = " ";
     authorInput.autocomplete = "off";
+    authorInput.maxLength = "42";
     authorInput.value = valueToRender.author ? valueToRender.author : "";
     const authorInputWarning = document.createElement("small");
     authorInputWarning.textContent = "This field is required!";
@@ -83,6 +85,7 @@ function Form() {
     sourceInput.id = "source";
     sourceInput.placeholder = " ";
     sourceInput.autocomplete = "off";
+    sourceInput.maxLength = "50";
     sourceInput.value = valueToRender.source ? valueToRender.source : "";
     const sourceInputWarning = document.createElement("small");
     sourceInputWarning.textContent = "This field is required!";

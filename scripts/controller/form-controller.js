@@ -1,3 +1,8 @@
+/* MODEL */
+import quoteLocalStorage from "../model/database/quote-local-storage.js";
+import Quote from "../model/quote.js";
+
+/* VIEW */
 import formDom from "../view/form-dom.js";
 import form from "../view/form.js";
 
@@ -56,8 +61,19 @@ function FormController() {
     }
 
     // This here only executes if emptyInputs check above is falsy
-    // TODOOOOOOOOOO IMPORTANT
-    console.log("continue with form submission");
+
+    const [quote, author, source] = formDom.getFormInputFields();
+
+    // Call Model to create Quote
+    const quoteEntry = Quote({
+      quote: quote.value.trim(),
+      author: author.value.trim(),
+      source: source.value.trim(),
+    });
+
+    quoteLocalStorage.save(quoteEntry.getState());
+
+    // TODO - Finish tomorrow
   }
 
   function handleInputCheck(e) {
