@@ -3,34 +3,78 @@ import form from "../view/form.js";
 
 function FormController() {
   // TODO - Will make passing of args to know what listener to add
-  const attachFormListener = () => {
-    if (form.getIsCreated) {
-      // Attach the listener
-      formDom.getFormContainer().addEventListener("submit", handleFormSubmit);
+  const attachFormListeners = () => {
+    // TODO - Not sure if this is useful yet
+    if (!form.getIsCreated) {
+      throw new Error(
+        "Trying to add a listener but there is no form created yet!",
+      );
     }
+
+    // If the if check above is falsy, then the codes below should execute
+    // as if the form has been created
+
+    // Event for submission
+    formDom.getFormContainer().addEventListener("submit", handleFormSubmit);
+
+    // Event for input focusout
+    formDom.getFormContainer().addEventListener("focusout", handleInputCheck);
   };
 
   // TODO - Will make passing of args to know what listener to remove
-  const removeFormListener = () => {
-    if (!form.getIsCreated) {
+  const removeFormListeners = () => {
+    if (!form.getIsCreated()) {
       throw new Error("Nothing to remove. No active form detected!");
     }
 
     // Remove listeners from the form
     formDom.getFormContainer().removeEventListener("submit", handleFormSubmit);
+
+    // Removes the input focusout
+    formDom
+      .getFormContainer()
+      .removeEventListener("focusout", handleInputCheck);
   };
 
   function handleFormSubmit(e) {
     e.preventDefault();
-    // Check if empty
-    if (form.hasInputWithValue()) {
-      console.log("Yes");
-    } else {
-      console.log("No");
+
+    const emptyInputs = form.hasEmptyInputs();
+
+    if (emptyInputs.length > 0) {
+      // Loop
+      emptyInputs.forEach((input) => {
+        // TODO - because I am relying on CSS to visually remove warnings,
+        // I must create another listener (focusout) that bubbles to remove the class name
+
+        input.value = input.value.trim(); // A bit useless because input focusout already trims the value
+        input.parentElement.classList.add("form__required-warning");
+      });
+
+      // Stops the function execution and immediately return
+      return;
+    }
+
+    // This here only executes if emptyInputs check above is falsy
+    // TODOOOOOOOOOO IMPORTANT
+    console.log("continue with form submission");
+  }
+
+  function handleInputCheck(e) {
+    const inputField = e.target.closest("input");
+
+    if (!inputField) return;
+
+    inputField.value = inputField.value.trim();
+
+    const formControl = e.target.closest(".form__control");
+
+    if (inputField.value !== "") {
+      formControl.classList.remove("form__required-warning");
     }
   }
 
-  return { attachFormListener, removeFormListener };
+  return { attachFormListeners, removeFormListeners };
 }
 
 const formController = FormController();

@@ -11,9 +11,6 @@ function ModalController() {
       // Backdrop is clicked (outside modal body)
       if (e.target === modalDom.modal) {
         if (currentContentType === "form") {
-          // If at least one input is filled and user confirms to close, ignore if check and continue next step - closes modal
-          // If at least one input is filled and user do not want to close, execute return so modal stays open - keep modal open
-          // If all inputs are empty, immediately ignore if check and continue next step - closes modal
           if (form.hasInputWithValue() && !confirmClose()) return;
 
           flushModalContents();
@@ -23,9 +20,6 @@ function ModalController() {
       // Modal's close button (X) is clicked
       if (e.target.closest("button") && e.target.closest(".modal__close-btn")) {
         if (currentContentType === "form") {
-          // If at least one input is filled and user confirms to close, ignore if check and continue next step - closes modal
-          // If at least one input is filled and user do not want to close, execute return so modal stays open - keep modal open
-          // If all inputs are empty, immediately ignore if check and continue next step - closes modal
           if (form.hasInputWithValue() && !confirmClose()) return;
 
           flushModalContents();
@@ -38,9 +32,7 @@ function ModalController() {
       e.preventDefault();
       // TODO - Pressing ESCP more than once closes the modal - BUGGGGG
       if (currentContentType === "form") {
-        // If at least one input is filled and user confirms to close, ignore if check and continue next step - closes modal
-        // If at least one input is filled and user do not want to close, execute return so modal stays open - keep modal open
-        // If all inputs are empty, immediately ignore if check and continue next step - closes modal
+        // TODO - BUGGGGG -> Pressing escape twice and reopening modal afterwards identifies that the previous form was not purged
         if (form.hasInputWithValue() && !confirmClose()) return;
 
         flushModalContents();
@@ -58,7 +50,7 @@ function ModalController() {
 
   function flushModalContents() {
     // Explicitly remove click listener from the form
-    formController.removeFormListener();
+    formController.removeFormListeners();
 
     // Erases the modal's content, including the form node
     modal.close();

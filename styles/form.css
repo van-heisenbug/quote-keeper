@@ -21,6 +21,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  padding-block-end: 1.2rem;
 }
 
 .form__control input {
@@ -38,6 +39,37 @@
 }
 
 .form__control input:focus {
+  border-bottom-color: var(--green-primary);
+}
+
+.form__control .form__required-message {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-weight: bold;
+  color: var(--red-primary);
+  text-align: end;
+}
+
+/* When a form__control has a warning class, display the message */
+.form__control.form__required-warning .form__required-message {
+  display: block;
+}
+
+/* WOWWWW because of this, I do not need seprate JS listener and mutation! */
+.form__control.form__required-warning:has(input:not(:placeholder-shown))
+  .form__required-message {
+  display: none;
+}
+
+/* Only style the input that is a direct child of this form control when it has the warning class */
+.form__control.form__required-warning > input {
+  border-bottom-color: var(--red-primary);
+}
+
+/* Haha, no JS needed. If input's placeholder is gone, color the input's border */
+.form__control:has(input:not(:placeholder-shown)) input {
   border-bottom-color: var(--green-primary);
 }
 
@@ -61,6 +93,11 @@
 .form__control:has(input:not(:placeholder-shown)) label {
   opacity: 1;
   transform: translateY(-1.1rem) scale(0.75);
+}
+
+/* Haha, no JS needed. If input's placeholder is gone, color the label to green */
+.form__control:has(input:not(:placeholder-shown)) label {
+  color: var(--green-primary);
 }
 
 .form__control:focus-within label {

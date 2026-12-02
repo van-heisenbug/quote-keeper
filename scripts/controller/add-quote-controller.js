@@ -8,7 +8,7 @@ function AddQuoteController() {
   const init = () => {
     addQuoteBtn.addEventListener("click", (e) => {
       // Check if there's an existing form
-      // TODO - Kinda useless and unsafe
+      // Looks like this is not useless. It detected the bug when pressing escape twice while modal is open
       if (form.getIsCreated()) {
         throw new Error(
           "An existing call of createForm() was made somewhere but was not purged!",
@@ -24,7 +24,7 @@ function AddQuoteController() {
       });
 
       // Once form is injected and rendered, start its listeners
-      formController.attachFormListener();
+      formController.attachFormListeners();
     });
   };
 

@@ -11,10 +11,11 @@ function Form() {
     isCreated = false;
   };
 
-  const hasEmptyInput = () => {
+  // Returns an array of empty input node references or an empty array
+  const hasEmptyInputs = () => {
     return formDom
       .getFormInputFields()
-      .some((input) => input.value.trim() === "");
+      .filter((input) => input.value.trim() === "");
   };
 
   const hasInputWithValue = () => {
@@ -49,8 +50,11 @@ function Form() {
     quoteInput.placeholder = " ";
     quoteInput.autocomplete = "off";
     quoteInput.value = valueToRender.quote ? valueToRender.quote : "";
+    const quoteInputWarning = document.createElement("small");
+    quoteInputWarning.textContent = "This field is required!";
+    quoteInputWarning.classList.add("form__required-message");
 
-    quoteFormControl.append(quoteLabel, quoteInput);
+    quoteFormControl.append(quoteLabel, quoteInput, quoteInputWarning);
 
     const authorFormControl = document.createElement("div");
     authorFormControl.classList.add("form__control");
@@ -63,8 +67,11 @@ function Form() {
     authorInput.placeholder = " ";
     authorInput.autocomplete = "off";
     authorInput.value = valueToRender.author ? valueToRender.author : "";
+    const authorInputWarning = document.createElement("small");
+    authorInputWarning.textContent = "This field is required!";
+    authorInputWarning.classList.add("form__required-message");
 
-    authorFormControl.append(authorLabel, authorInput);
+    authorFormControl.append(authorLabel, authorInput, authorInputWarning);
 
     const sourceFormControl = document.createElement("div");
     sourceFormControl.classList.add("form__control");
@@ -77,8 +84,11 @@ function Form() {
     sourceInput.placeholder = " ";
     sourceInput.autocomplete = "off";
     sourceInput.value = valueToRender.source ? valueToRender.source : "";
+    const sourceInputWarning = document.createElement("small");
+    sourceInputWarning.textContent = "This field is required!";
+    sourceInputWarning.classList.add("form__required-message");
 
-    sourceFormControl.append(sourceLabel, sourceInput);
+    sourceFormControl.append(sourceLabel, sourceInput, sourceInputWarning);
 
     const submitBtnFormControl = document.createElement("div");
     submitBtnFormControl.classList.add("form__control");
@@ -108,7 +118,7 @@ function Form() {
     createForm,
     purgeForm,
     getIsCreated,
-    hasEmptyInput,
+    hasEmptyInputs,
     hasInputWithValue,
   };
 }
