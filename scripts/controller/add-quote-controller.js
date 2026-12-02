@@ -1,5 +1,6 @@
 import modal from "../view/modal.js";
 import form from "../view/form.js";
+import formController from "./form-controller.js";
 
 function AddQuoteController() {
   const addQuoteBtn = document.getElementById("random-quote__add-btn");
@@ -23,6 +24,7 @@ function AddQuoteController() {
       });
 
       // Once form is injected and rendered, start its listeners
+      formController.attachFormListener();
     });
   };
 

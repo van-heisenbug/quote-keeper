@@ -1,6 +1,7 @@
 import modal from "../view/modal.js";
 import modalDom from "../view/modal-dom.js";
 import form from "../view/form.js";
+import formController from "./form-controller.js";
 
 function ModalController() {
   let currentContentType = null;
@@ -62,8 +63,13 @@ function ModalController() {
       if (!confirmedClose) return;
     }
 
-    // Only close if inputs are all empty or user confirmed to close
+    // Explicitly remove click listener from the form
+    formController.removeFormListener();
+
+    // Erases the modal's content, including the form node
     modal.close();
+
+    // Update the form's created state to false
     form.purge(); // TODO - Will review if this is useful
   }
 
