@@ -11,16 +11,24 @@ function ModalController() {
       // Backdrop is clicked (outside modal body)
       if (e.target === modalDom.modal) {
         if (currentContentType === "form") {
-          checkFormBeforeClosing();
-          // Destroy form listeners TODO
+          // If at least one input has a value
+          if (form.hasInputWithValue()) {
+            if (!confirmClose()) return;
+          }
+
+          flushModalContents();
         }
       }
 
       // Modal's close button (X) is clicked
       if (e.target.closest("button") && e.target.closest(".modal__close-btn")) {
         if (currentContentType === "form") {
-          checkFormBeforeClosing();
-          // Destroy form listeners TODO
+          // If at least one input has a value
+          if (form.hasInputWithValue()) {
+            if (!confirmClose()) return;
+          }
+
+          flushModalContents();
         }
       }
     });
@@ -30,8 +38,12 @@ function ModalController() {
       e.preventDefault();
       // TODO - Pressing ESCP more than once closes the modal - BUGGGGG
       if (currentContentType === "form") {
-        checkFormBeforeClosing();
-        // Destroy form listeners TODO
+        // If at least one input has a value
+        if (form.hasInputWithValue()) {
+          if (!confirmClose()) return;
+        }
+
+        flushModalContents();
       }
     });
 
@@ -44,25 +56,7 @@ function ModalController() {
     });
   };
 
-  // TODO - I think this goes to either the form component or to modal component
-  function checkFormBeforeClosing() {
-    // Shallow copying nodelist to an array
-    const inputFields = [...modalDom.modal.querySelectorAll("input")];
-
-    // TODO - Will probably improve to not just check if empty
-    const inputsAreEmpty = inputFields.every((input) => input.value === "");
-
-    // If user typed something
-    if (!inputsAreEmpty) {
-      // Ask if they really want to close
-      const confirmedClose = confirm(
-        "You have unsaved entries. Are you sure you want to close?",
-      );
-
-      // If they do not want to close stop current function exec and return
-      if (!confirmedClose) return;
-    }
-
+  function flushModalContents() {
     // Explicitly remove click listener from the form
     formController.removeFormListener();
 
@@ -70,7 +64,12 @@ function ModalController() {
     modal.close();
 
     // Update the form's created state to false
-    form.purge(); // TODO - Will review if this is useful
+    form.purgeForm(); // TODO - Will review if this is useful
+  }
+
+  // Returns Boolean
+  function confirmClose() {
+    return confirm("You have unsaved entries. Are you sure you want to close?");
   }
 
   return {

@@ -1,3 +1,5 @@
+import formDom from "./form-dom.js";
+
 //
 function Form() {
   let isCreated = false;
@@ -5,8 +7,20 @@ function Form() {
   const getIsCreated = () => isCreated;
 
   // Can't find a better name
-  const purge = () => {
+  const purgeForm = () => {
     isCreated = false;
+  };
+
+  const hasEmptyInput = () => {
+    return formDom
+      .getFormInputFields()
+      .some((input) => input.value.trim() === "");
+  };
+
+  const hasInputWithValue = () => {
+    return formDom
+      .getFormInputFields()
+      .some((input) => input.value.trim() !== "");
   };
 
   // The object param with fallback allows me to call createForm with or without args passed
@@ -92,8 +106,10 @@ function Form() {
 
   return {
     createForm,
-    purge,
+    purgeForm,
     getIsCreated,
+    hasEmptyInput,
+    hasInputWithValue,
   };
 }
 

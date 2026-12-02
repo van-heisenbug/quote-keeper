@@ -22,6 +22,12 @@ function FormController() {
 
   function handleFormSubmit(e) {
     e.preventDefault();
+    // Check if empty
+    if (form.hasInputWithValue()) {
+      console.log("Yes");
+    } else {
+      console.log("No");
+    }
   }
 
   return { attachFormListener, removeFormListener };

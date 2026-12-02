@@ -3,8 +3,14 @@ function FormDOm() {
     return document.querySelector(".form-container");
   };
 
+  const getFormInputFields = () => {
+    const [...formInputs] = getFormContainer().querySelectorAll("input");
+    return formInputs;
+  };
+
   return {
     getFormContainer,
+    getFormInputFields,
   };
 }
 
