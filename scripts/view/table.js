@@ -62,12 +62,51 @@ function Table() {
     const tr = document.createElement("tr");
     tr.classList.add("quote-table__row");
 
-    // For each column key
+    // For each column key - currently (6) including "Actions" column
     columnKeys.forEach((key) => {
       // Build the DOM nodes
       const td = document.createElement("td");
+
+      // Checks the exception first and exist early because Claude gave me a CSS that I have to adapt to
+      if (key === "actions") {
+        td.classList.add("quote-table__action");
+        return; // Stop the current callback function in the loop so action td never gets data-label
+      }
+
+      // Everything else reaches this line and gets a data-label
       td.dataset.label = tableHeaderMap[key];
     });
+  };
+
+  const createSvg = (pathData) => {
+    // create a namespace
+    const nameSpace = "http://www.w3.org/2000/svg";
+
+    const fragment = document.createDocumentFragment();
+
+    // create an svg namespace
+    const svg = document.createElementNS(nameSpace, "svg");
+
+    // set the svg attribute - will refactor this if needed - TODO?
+    svg.setAttribute("viewbox", "0 0 24 24");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("height", "24");
+    svg.setAttribute("width", "24");
+    svg.setAttribute("fill", "currentColor");
+
+    // create a path namespace
+    const path = document.createElementNS(nameSpace, "path");
+
+    // give the path an attribute "d" for the drawing (icon)
+    path.setAttribute("d", pathData);
+
+    // append the path to the svg
+    svg.appendChild(path);
+
+    // now you have an svg icon
+    fragment.appendChild(svg);
+
+    return fragment;
   };
 
   // Helper

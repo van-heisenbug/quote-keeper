@@ -139,8 +139,6 @@
     display: flex;
     justify-content: flex-end;
   }
-
-  /* Removing this because this suppresses the data-label on the action column so I'll just remove that via JS */
 }
 
 /* ---------- Search, filter, sort ---------- */
