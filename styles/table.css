@@ -35,7 +35,7 @@
 }
 
 .quote-table tbody tr:hover {
-  background-color: rgb(227 9 103 / 0.05);
+  background-color: color-mix(in srgb, var(--green-primary) 12%, transparent);
 }
 
 /* Column tweaks (these rely on data-label on each td) */
@@ -78,10 +78,13 @@
     background-color 150ms ease;
 }
 
-.quote-table__edit-btn:hover,
+.quote-table__edit-btn:hover {
+  color: var(--blue-primary);
+  background-color: color-mix(in srgb, var(--blue-primary) 10%, transparent);
+}
 .quote-table__trash-btn:hover {
-  color: var(--green-primary);
-  background-color: rgb(227 9 103 / 0.08);
+  color: var(--red-primary);
+  background-color: color-mix(in srgb, var(--red-primary) 10%, transparent);
 }
 
 .quote-table__edit-btn:focus-visible,
@@ -120,6 +123,7 @@
   }
 
   .quote-table td::before {
+    /* This part here is preventing me to continue with JS injection and this is actually a cool CSS concept */
     content: attr(data-label);
     font-weight: 600;
     color: var(--muted);
@@ -136,9 +140,7 @@
     justify-content: flex-end;
   }
 
-  .quote-table .quote-table__action::before {
-    content: none;
-  }
+  /* Removing this because this suppresses the data-label on the action column so I'll just remove that via JS */
 }
 
 /* ---------- Search, filter, sort ---------- */
