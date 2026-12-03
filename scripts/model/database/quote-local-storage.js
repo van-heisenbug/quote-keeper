@@ -8,7 +8,7 @@ function QuoteLocalStorage() {
   const LOCAL_STORAGE_KEY = "QUOTE-KEEPER";
 
   // TODO - I am intentionally doing this so I will remember to always async await fresh data first
-  let currentQuoteRecord;
+  let currentQuoteRecord = [];
 
   const getCurrentQuoteRecord = () => structuredClone(currentQuoteRecord);
 

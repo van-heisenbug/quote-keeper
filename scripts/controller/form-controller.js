@@ -5,6 +5,8 @@ import Quote from "../model/quote.js";
 /* VIEW */
 import formDom from "../view/form-dom.js";
 import form from "../view/form.js";
+import table from "../view/table.js";
+import tableDom from "../view/table-dom.js";
 
 function FormController() {
   // TODO - Will make passing of args to know what listener to add
@@ -71,9 +73,15 @@ function FormController() {
       source: source.value.trim(),
     });
 
-    quoteLocalStorage.save(quoteEntry.getState());
+    const newQuoteEntry = quoteEntry.getState();
 
-    // TODO - Finish tomorrow
+    quoteLocalStorage.save(newQuoteEntry);
+
+    const newTableRow = table.createTableRow(newQuoteEntry);
+
+    tableDom.tableBody.appendChild(newTableRow);
+
+    // TODO - NOT YET DONE
   }
 
   function handleInputCheck(e) {
