@@ -49,14 +49,12 @@ function Table() {
       }
 
       if (key === "dateAdded") {
-        const formattedDate = new Date(quote[key]).toLocaleDateString("en-US", {
-          month: "long",
-          day: "numeric",
-          year: "numeric",
-        });
+        const dateToDisplay = isLessThanAMinute(quote[key])
+          ? "Just now"
+          : toAmericanDateFormat(quote[key]);
 
         td.dataset.label = tableHeaderMap[key];
-        td.textContent = formattedDate;
+        td.textContent = dateToDisplay;
         tr.appendChild(td);
         return;
       }
@@ -72,6 +70,26 @@ function Table() {
     totalRows++; // My current state that flags the number of table rows ahaha
 
     return fragment;
+  };
+
+  const isLessThanAMinute = (dateInISOString) => {
+    const rehydratedSavedDate = new Date(dateInISOString);
+    const userTimeNow = new Date();
+
+    // 1 second is 1000 milliseconds
+    const differenceInSeconds = Math.floor(
+      (userTimeNow - rehydratedSavedDate) / 1000,
+    );
+
+    return differenceInSeconds < 60;
+  };
+
+  const toAmericanDateFormat = (dateInISOString) => {
+    return new Date(dateInISOString).toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
   };
 
   const createSvg = (pathData) => {
