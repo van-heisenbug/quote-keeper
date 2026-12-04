@@ -81,6 +81,8 @@ function FormController() {
 
     tableDom.tableBody.appendChild(newTableRow);
 
+    console.log(table.getTotalRows());
+
     // TODO - NOT YET DONE
   }
 
