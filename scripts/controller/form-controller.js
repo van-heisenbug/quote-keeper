@@ -75,7 +75,7 @@ function FormController() {
 
     const newQuoteEntry = quoteEntry.getState();
 
-    quoteLocalStorage.save(newQuoteEntry);
+    quoteLocalStorage.save({}); // I now learned how to actually read stack traces in dev tool because of this deliberate bug haahah
 
     const newTableRow = table.createTableRow(newQuoteEntry);
     // If I omit newQuoteEntry from the argument, it creates an entry of empty data causing a bug

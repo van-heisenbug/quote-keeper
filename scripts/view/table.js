@@ -22,7 +22,12 @@ function Table() {
   // Expects an object
   const createTableRow = (rawQuote) => {
     const quote = isPlainObject(rawQuote) ? rawQuote : {};
-    // Looks like I found a bug here
+
+    if (Object.keys(quote).length === 0) {
+      throw new Error(
+        "Looks like you called createTableRow either passing an empty quote object or did not pass at all!",
+      );
+    }
 
     // Create an array for looping
     const columnKeys = Object.keys(tableHeaderMap);

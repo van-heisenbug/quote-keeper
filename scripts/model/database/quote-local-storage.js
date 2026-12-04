@@ -36,6 +36,8 @@ function QuoteLocalStorage() {
     }
 
     // I am intentionally doing this so I will remember to always async await fresh data first
+    // Right now, I am putting [] as fallback for my declaration above of currentQuoteRecord
+    //  while I am building the edit and trash feature
     if (!currentQuoteRecord) {
       throw new Error(
         "You are trying to add new quote entry. However, you haven't fetched fresh data from database yet!",
