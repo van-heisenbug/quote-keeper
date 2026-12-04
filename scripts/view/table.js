@@ -130,6 +130,7 @@ function Table() {
     const editBtn = document.createElement("button");
     editBtn.type = "button";
     editBtn.classList.add("quote-table__edit-btn");
+    editBtn.dataset.action = "edit-quote";
     editBtn.ariaLabel = "Edit quote";
 
     const editSvg = createSvg(editSvgPathData);
@@ -139,6 +140,7 @@ function Table() {
     const trashBtn = document.createElement("button");
     trashBtn.type = "button";
     trashBtn.classList.add("quote-table__trash-btn");
+    trashBtn.dataset.action = "trash-quote";
     trashBtn.ariaLabel = "Trash quote";
 
     const trashSvg = createSvg(trashSvgPathData);
