@@ -1,6 +1,7 @@
 //
 function ModalDom() {
-  const modal = document.getElementById("modal");
+  // Looks like it got fixed after changing just the html id to app-modal :D
+  const modal = document.getElementById("app-modal");
   const modalContent = modal.querySelector(".modal__content");
 
   return {

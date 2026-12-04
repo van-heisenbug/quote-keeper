@@ -8,9 +8,6 @@ import modal from "../view/modal.js";
 
 function TableController() {
   const init = () => {
-    console.log(window.modal);
-    console.log(modal === document.getElementById("modal")); // Will log true
-
     loadTableRows();
 
     tableDom.tableContainer.addEventListener("click", (e) => {
@@ -21,8 +18,7 @@ function TableController() {
       const action = btnClicked.dataset.action;
 
       if (action === "edit-quote") {
-        console.log(window.modal);
-        console.log(modal === document.getElementById("modal")); // Will log true
+        console.log(modal);
       } else if (action === "trash-quote") {
         console.log("you are trashing");
       }
