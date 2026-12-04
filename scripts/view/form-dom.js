@@ -1,3 +1,7 @@
+// This factory uses closure to keep track of the dom queries/references
+// Because the form DOM is dynamically loaded
+// Or gets destroyed and re-injected dynamically
+
 function FormDOm() {
   const getFormContainer = () => {
     return document.querySelector(".form-container");
