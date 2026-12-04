@@ -56,6 +56,10 @@ function TableController() {
         });
 
         formController.attachFormListeners();
+
+        // TODO - I now need to go back to my form controller to know
+        // whether form is add/edit and whether I update table row and record
+        // IMPORTANTTTTTTTTTT
       } else if (action === "trash-quote") {
         console.log("you are trashing");
         // TODO

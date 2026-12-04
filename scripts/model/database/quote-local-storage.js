@@ -35,6 +35,12 @@ function QuoteLocalStorage() {
       throw new TypeError("quoteEntry must be a valid Object!");
     }
 
+    if (Object.keys(quoteEntry).length === 0) {
+      throw new Error(
+        "Looks like you called save() either passing an empty quote object or did not pass at all!",
+      );
+    }
+
     // I am intentionally doing this so I will remember to always async await fresh data first
     // Right now, I am putting [] as fallback for my declaration above of currentQuoteRecord
     //  while I am building the edit and trash feature
