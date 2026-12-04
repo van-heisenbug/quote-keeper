@@ -78,10 +78,9 @@ function FormController() {
     quoteLocalStorage.save(newQuoteEntry);
 
     const newTableRow = table.createTableRow(newQuoteEntry);
+    // If I omit newQuoteEntry from the argument, it creates an entry of empty data causing a bug
 
     tableDom.tableBody.appendChild(newTableRow);
-
-    console.log(table.getTotalRows());
 
     // TODO - NOT YET DONE
   }
