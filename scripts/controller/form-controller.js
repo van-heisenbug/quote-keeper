@@ -2,6 +2,9 @@
 import quoteLocalStorage from "../model/database/quote-local-storage.js";
 import Quote from "../model/quote.js";
 
+/* CONTROLLER */
+import modalController from "./modal-controller.js";
+
 /* VIEW */
 import formDom from "../view/form-dom.js";
 import form from "../view/form.js";
@@ -129,22 +132,26 @@ function FormController() {
     });
 
     if (!isUpdated) {
-      console.log("New entry matches original version. No changes");
+      const confirmNoChange = confirm(
+        "No changes detected! Click OK to continue editing or Cancel to abort.",
+      );
 
-      return;
+      if (confirmNoChange) return;
+
+      // Close the modal
+      // This handles clearing modal contents, including the form
+      modalController.flushModalContents();
+      return; // early exit so code below won't execute
     }
 
     // If a change was actually made
 
-    // Mutates the original quote object HAHAHA
-    // Looks like I saw a bug.
-    // When I update an input value and switch it back to original
-    // It causes it to compare the new input to the previous input using original quote that was mutated
-    originalQuote.quote = newInputValues.quote;
-    originalQuote.author = newInputValues.author;
-    originalQuote.source = newInputValues.source;
+    const confirmChange = confirm("Are you sure you want to save changes?");
+
+    if (!confirmChange) return;
+
     console.log(originalQuote);
-    // quoteLocalStorage.save();
+    console.log(newInputValues);
   }
 
   return { attachFormListeners, removeFormListeners };

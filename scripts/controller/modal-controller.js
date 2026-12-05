@@ -52,7 +52,7 @@ function ModalController() {
     // Explicitly remove click listener from the form
     formController.removeFormListeners();
 
-    // Erases the modal's content, including the form node
+    // Erases the modal's content, including the form node and closes
     modal.close();
 
     // Update the form's created state to false
@@ -66,6 +66,7 @@ function ModalController() {
 
   return {
     init,
+    flushModalContents,
   };
 }
 
