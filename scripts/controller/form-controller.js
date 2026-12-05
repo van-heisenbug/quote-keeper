@@ -12,7 +12,7 @@ function FormController() {
   // TODO - Will make passing of args to know what listener to add
   const attachFormListeners = () => {
     // TODO - Not sure if this is useful yet
-    if (!form.getIsCreated) {
+    if (!form.getState().isCreated) {
       throw new Error(
         "Trying to add a listener but there is no form created yet!",
       );
@@ -30,7 +30,7 @@ function FormController() {
 
   // TODO - Will make passing of args to know what listener to remove
   const removeFormListeners = () => {
-    if (!form.getIsCreated()) {
+    if (!form.getState().isCreated) {
       throw new Error("Nothing to remove. No active form detected!");
     }
 
@@ -46,43 +46,22 @@ function FormController() {
   function handleFormSubmit(e) {
     e.preventDefault();
 
-    const emptyInputs = form.hasEmptyInputs();
+    const emptyInputs = form.getEmptyInputs();
 
     if (emptyInputs.length > 0) {
-      // Loop
-      emptyInputs.forEach((input) => {
-        // TODO - because I am relying on CSS to visually remove warnings,
-        // I must create another listener (focusout) that bubbles to remove the class name
-
-        input.value = input.value.trim(); // A bit useless because input focusout already trims the value
-        input.parentElement.classList.add("form__required-warning");
-      });
-
-      // Stops the function execution and immediately return
-      return;
+      flagEmptyInputs(emptyInputs);
+      return; // early exit
     }
 
-    // This here only executes if emptyInputs check above is falsy
+    const currentFormState = form.getState();
 
-    const [quote, author, source] = formDom.getFormInputFields();
+    if (currentFormState.createdTo === "add-new-quote") {
+      addNewQuote();
+    }
 
-    // Call Model to create Quote
-    const quoteEntry = Quote({
-      quote: quote.value.trim(),
-      author: author.value.trim(),
-      source: source.value.trim(),
-    });
-
-    const newQuoteEntry = quoteEntry.getState();
-
-    quoteLocalStorage.save(newQuoteEntry); // I now learned how to actually read stack traces in dev tool because of this deliberate bug haahah
-
-    const newTableRow = table.createTableRow(newQuoteEntry);
-    // If I omit newQuoteEntry from the argument, it creates an entry of empty data causing a bug
-
-    tableDom.tableBody.appendChild(newTableRow);
-
-    // TODO - NOT YET DONE
+    if (currentFormState.createdTo === "edit-quote") {
+      editExistingQuote(currentFormState.initialValueToRender);
+    }
   }
 
   function handleInputCheck(e) {
@@ -97,6 +76,72 @@ function FormController() {
     if (inputField.value !== "") {
       formControl.classList.remove("form__required-warning");
     }
+  }
+
+  // HELPER
+  function flagEmptyInputs(emptyInputs) {
+    if (!Array.isArray(emptyInputs)) {
+      throw new Error("This function expects an array argument!");
+    }
+
+    emptyInputs.forEach((input) => {
+      input.value = input.value.trim();
+      input.parentElement.classList.add("form__required-warning");
+    });
+  }
+
+  // TODO - will make this function to return successful adding or not
+  function addNewQuote() {
+    const [quote, author, source] = formDom.getFormInputFields(); // TODO - Redundant, will refactor later
+
+    // Call Model to create Quote
+    const quoteEntry = Quote({
+      quote: quote.value.trim(),
+      author: author.value.trim(),
+      source: source.value.trim(),
+    });
+
+    // Grab the state ready for serialization
+    const newQuoteEntry = quoteEntry.getState();
+
+    // Serialize and save to local storage
+    quoteLocalStorage.save(newQuoteEntry);
+
+    const newTableRow = table.createTableRow(newQuoteEntry);
+
+    tableDom.tableBody.appendChild(newTableRow);
+  }
+
+  function editExistingQuote(originalQuote) {
+    const [quoteInput, authorInput, sourceInput] = formDom.getFormInputFields(); // TODO - Redundant, will refactor later
+    const newInputValues = {
+      quote: quoteInput.value.trim(),
+      author: authorInput.value.trim(),
+      source: sourceInput.value.trim(),
+    };
+
+    const quoteKeys = Object.keys(newInputValues);
+
+    // If at least one input value was changed
+    // Can't find a better variable name for now
+    const isUpdated = quoteKeys.some((key) => {
+      return newInputValues[key] !== originalQuote[key];
+    });
+
+    if (!isUpdated) {
+      console.log("New entry matches original version. No changes");
+
+      return;
+    }
+
+    // If a change was actually made
+
+    // Mutates the original quote object HAHAHA
+    originalQuote.quote = newInputValues.quote;
+    originalQuote.author = newInputValues.author;
+    originalQuote.source = newInputValues.source;
+    console.log(originalQuote);
+    // quoteLocalStorage.save();
   }
 
   return { attachFormListeners, removeFormListeners };

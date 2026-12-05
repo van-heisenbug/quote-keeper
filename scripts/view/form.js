@@ -2,17 +2,30 @@ import formDom from "./form-dom.js";
 
 //
 function Form() {
-  let isCreated = false;
+  const EDIT_QUOTE = "edit-quote";
+  const ADD_NEW_QUOTE = "add-new-quote";
 
-  const getIsCreated = () => isCreated;
+  let isCreated = false;
+  let initialValueToRender = null;
+  let createdTo = null;
+
+  const getState = () => {
+    return {
+      isCreated,
+      initialValueToRender,
+      createdTo,
+    };
+  };
 
   // Can't find a better name
   const purgeForm = () => {
     isCreated = false;
+    initialValueToRender = null;
+    createdTo = null;
   };
 
   // Returns an array of empty input node references or an empty array
-  const hasEmptyInputs = () => {
+  const getEmptyInputs = () => {
     return formDom
       .getFormInputFields()
       .filter((input) => input.value.trim() === "");
@@ -30,7 +43,8 @@ function Form() {
 
     const formTitle = document.createElement("p");
     formTitle.classList.add("form__title");
-    formTitle.textContent = purpose === "edit" ? "Edit Quote" : "Add New Quote";
+    formTitle.textContent =
+      purpose === EDIT_QUOTE ? "Edit Quote" : "Add New Quote";
 
     const formContainer = document.createElement("div");
     formContainer.classList.add("form-container");
@@ -50,7 +64,7 @@ function Form() {
     quoteInput.placeholder = " ";
     quoteInput.autocomplete = "off";
     quoteInput.maxLength = "150";
-    quoteInput.value = valueToRender.quote ? valueToRender.quote : "";
+    quoteInput.value = valueToRender.quote ? valueToRender.quote : ""; // TODO might as well refactor this
     const quoteInputWarning = document.createElement("small");
     quoteInputWarning.textContent = "This field is required!";
     quoteInputWarning.classList.add("form__required-message");
@@ -113,15 +127,20 @@ function Form() {
 
     // Set created state
     isCreated = true;
+    initialValueToRender = valueToRender;
+    createdTo = purpose === EDIT_QUOTE ? purpose : ADD_NEW_QUOTE;
 
     return fragment;
   };
 
+  // Helper
+  const formatFormTitle = () => {};
+
   return {
     createForm,
     purgeForm,
-    getIsCreated,
-    hasEmptyInputs,
+    getState,
+    getEmptyInputs,
     hasInputWithValue,
   };
 }

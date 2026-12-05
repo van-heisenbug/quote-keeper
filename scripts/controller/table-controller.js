@@ -32,6 +32,7 @@ function TableController() {
       quoteLocalStorage.retrieve();
       const currentQuoteRecord = quoteLocalStorage.getCurrentQuoteRecord();
 
+      // TODO - Will make a separate constant for all constant resuable variabls like EDIT_QUOTE
       if (action === "edit-quote") {
         // Check if the quoteID from the DOM actually exists internally
         // Because DOM can be mutated in dev tools ahaha but I know this is not necessary in this project anyway
@@ -47,7 +48,7 @@ function TableController() {
         // Or maybe I should care about injecting it to the modal first
         const editQuoteForm = form.createForm({
           valueToRender: quoteFoundInRecord,
-          purpose: "edit",
+          purpose: action,
         });
 
         modal.open({
