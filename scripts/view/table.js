@@ -1,6 +1,8 @@
+import tableDom from "./table-dom.js";
+
 function Table() {
   // Mutated when a row is created or deleted
-  let totalRows = 0;
+  let totalRows = 0; // TODO I probably wouldn't need this
 
   const tableHeaderMap = {
     id: "ID",
@@ -36,6 +38,7 @@ function Table() {
 
     const tr = document.createElement("tr");
     tr.classList.add("quote-table__row");
+    tr.id = quote.id;
 
     // For each column key - currently (6) including "Actions" column
     columnKeys.forEach((key) => {
@@ -158,6 +161,19 @@ function Table() {
     return fragment;
   };
 
+  // I kinda feel like I am wrong here
+  // Work is tough today so I will probably refactor this
+  const updateRowData = ({ id, quote, author, source } = {}) => {
+    const tableRow = document.getElementById(id);
+    const quoteTd = tableRow.querySelector('[data-label="Quote"]');
+    const authorTd = tableRow.querySelector('[data-label="Author"]');
+    const sourceTd = tableRow.querySelector('[data-label="Source"]');
+
+    quoteTd.textContent = quote;
+    authorTd.textContent = author;
+    sourceTd.textContent = source;
+  };
+
   // Helper
   function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -165,6 +181,7 @@ function Table() {
 
   return {
     createTableRow,
+    updateRowData,
     getTotalRows,
   };
 }

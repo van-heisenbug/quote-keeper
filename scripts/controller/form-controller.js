@@ -150,8 +150,22 @@ function FormController() {
 
     if (!confirmChange) return;
 
-    console.log(originalQuote);
-    console.log(newInputValues);
+    // This is the actual fix to the bug here!!!
+    const quoteClone = structuredClone(originalQuote);
+    quoteClone.quote = newInputValues.quote;
+    quoteClone.author = newInputValues.author;
+    quoteClone.source = newInputValues.source;
+
+    quoteLocalStorage.retrieve(); // to reflect the current state / fresh data
+    quoteLocalStorage.update(quoteClone); // update local storage
+
+    // clear and close modal
+    modalController.flushModalContents();
+
+    // update table dom
+    // Right now, I am only using the clone details rather than the actual internally saved quote
+    // quoteClone matches the record anyways
+    table.updateRowData(quoteClone);
   }
 
   return { attachFormListeners, removeFormListeners };

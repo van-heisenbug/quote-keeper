@@ -30,6 +30,21 @@ function QuoteLocalStorage() {
     }
   };
 
+  const update = (targetQuote) => {
+    // TODO - check if real object
+
+    const index = currentQuoteRecord.findIndex(
+      (quoteRecord) => quoteRecord.id === targetQuote.id,
+    );
+
+    currentQuoteRecord.splice(index, 1, targetQuote);
+
+    const serializedQuoteRecord = JSON.stringify(currentQuoteRecord);
+
+    localStorage.setItem(LOCAL_STORAGE_KEY, serializedQuoteRecord);
+  };
+
+  // Use only for one quote saving
   const save = (quoteEntry) => {
     if (!isValidObject(quoteEntry)) {
       throw new TypeError("quoteEntry must be a valid Object!");
@@ -67,6 +82,7 @@ function QuoteLocalStorage() {
   return {
     retrieve,
     save,
+    update,
     removeAllQuotes,
     getCurrentQuoteRecord,
   };
