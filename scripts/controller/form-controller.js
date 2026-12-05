@@ -137,6 +137,9 @@ function FormController() {
     // If a change was actually made
 
     // Mutates the original quote object HAHAHA
+    // Looks like I saw a bug.
+    // When I update an input value and switch it back to original
+    // It causes it to compare the new input to the previous input using original quote that was mutated
     originalQuote.quote = newInputValues.quote;
     originalQuote.author = newInputValues.author;
     originalQuote.source = newInputValues.source;
