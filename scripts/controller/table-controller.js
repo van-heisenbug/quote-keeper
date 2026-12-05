@@ -26,7 +26,7 @@ function TableController() {
       // I don't like the data-label id thing
       const quoteId = btnClicked
         .closest(".quote-table__row")
-        .querySelector('[data-label="ID"]').textContent;
+        .querySelector('[data-label="ID"]').textContent; // This part here is buggy when I add a new button inside table container
 
       // Need to fetch fresh record
       quoteLocalStorage.retrieve();
@@ -75,7 +75,7 @@ function TableController() {
     const currentQuoteRecord = quoteLocalStorage.getCurrentQuoteRecord();
 
     if (currentQuoteRecord.length === 0) {
-      console.log("hehe");
+      console.log("hehe"); // TODOOOOO
       return;
     }
 
@@ -85,9 +85,14 @@ function TableController() {
     });
   };
 
+  const deleteAllRows = () => {
+    tableDom.tableBody.replaceChildren();
+  };
+
   return {
     init,
     loadTableRows,
+    deleteAllRows,
   };
 }
 

@@ -44,7 +44,8 @@
 }
 
 .random-quote__btn,
-.random-quote__add-btn {
+.random-quote__add-btn,
+.random-quote__delete-quotes-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -65,13 +66,20 @@
   background-color: var(--green-primary);
 }
 
+.random-quote__delete-quotes-btn {
+  background-color: var(--red-primary);
+  margin-left: auto;
+}
+
 .random-quote__btn:hover,
-.random-quote__add-btn:hover {
+.random-quote__add-btn:hover,
+.random-quote__delete-quotes-btn:hover {
   filter: brightness(1.15);
 }
 
 .random-quote__btn:focus-visible,
-.random-quote__add-btn:focus-visible {
+.random-quote__add-btn:focus-visible,
+.random-quote__delete-quotes-btn:focus-visible {
   outline: 2px solid var(--green-primary);
   outline-offset: 2px;
 }
@@ -82,7 +90,8 @@
   }
 
   .random-quote__btn,
-  .random-quote__add-btn {
+  .random-quote__add-btn,
+  .random-quote__delete-quotes-btn {
     flex: 1 1 100%;
   }
 }
