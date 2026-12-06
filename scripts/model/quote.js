@@ -24,6 +24,7 @@ export default function Quote({
     };
   };
 
+  // Now I realized that this was actually something that would need refactoring
   const trash = () => {
     isTrashed = true;
     dateTrashed = new Date().toISOString();

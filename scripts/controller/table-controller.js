@@ -15,55 +15,57 @@ function TableController() {
     // On Load
     loadTableRows();
 
-    // Add the listener
-    tableDom.tableContainer.addEventListener("click", (e) => {
+    // Listen to the table body
+    tableDom.tableBody.addEventListener("click", (e) => {
       const btnClicked = e.target.closest("button");
 
-      if (!btnClicked) return; // So click event callback function do not fire if it's not a button
+      if (!btnClicked) return;
 
       const action = btnClicked.dataset.action;
-      // TODO - Will check if I can refactor this
-      // I don't like the data-label id thing
-      const quoteId = btnClicked
-        .closest(".quote-table__row")
-        .querySelector('[data-label="ID"]').textContent; // This part here is buggy when I add a new button inside table container
+      const quoteId = btnClicked.closest(".quote-table__row").id;
 
-      // Need to fetch fresh record
       quoteLocalStorage.retrieve();
+
+      // Just a clone
       const currentQuoteRecord = quoteLocalStorage.getCurrentQuoteRecord();
 
-      // TODO - Will make a separate constant for all constant resuable variabls like EDIT_QUOTE
+      // Check if the clicked quote actually exists on DB
+      const quoteFoundInRecord = currentQuoteRecord.find(
+        (quoteRecord) => quoteRecord.id === quoteId,
+      );
+
+      if (!quoteFoundInRecord) {
+        throw new Error("The quote id does not exist");
+      }
+
+      // If the quote exists, check whether it's edit or trash action
       if (action === "edit-quote") {
-        // Check if the quoteID from the DOM actually exists internally
-        // Because DOM can be mutated in dev tools ahaha but I know this is not necessary in this project anyway
-        const quoteFoundInRecord = currentQuoteRecord.find(
-          (quoteRecord) => quoteRecord.id === quoteId,
-        );
-
-        if (!quoteFoundInRecord) {
-          throw new Error("The quote id does not exist");
-        }
-
-        // If the id matches the actual record, rehydrate as Quote object
-        // Or maybe I should care about injecting it to the modal first
+        // Create the form that renders the quote details
         const editQuoteForm = form.createForm({
           valueToRender: quoteFoundInRecord,
           purpose: action,
         });
 
+        // Open the modal with the form injected
         modal.open({
           contentToRender: editQuoteForm,
           contentType: "form",
         });
 
+        // Initialize form listeners
         formController.attachFormListeners();
-
-        // TODO - I now need to go back to my form controller to know
-        // whether form is add/edit and whether I update table row and record
-        // IMPORTANTTTTTTTTTT
       } else if (action === "trash-quote") {
-        console.log("you are trashing");
-        // TODO
+        const confirmTrash = confirm("Put this Quote to your Trash folder?");
+
+        if (!confirmTrash) return;
+
+        console.log(quoteFoundInRecord);
+        quoteFoundInRecord.isTrashed = true;
+        console.log(quoteFoundInRecord);
+        // Now I realized that this was actually something that would need refactoring
+
+        // Because I am mutating a clone, that means I have to rehydrate, call the trash/untrash method,
+        // find and replace, then resave to local storage
       }
     });
   };
