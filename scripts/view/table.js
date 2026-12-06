@@ -1,5 +1,3 @@
-import tableDom from "./table-dom.js";
-
 function Table() {
   // Mutated when a row is created or deleted
   let totalRows = 0; // TODO I probably wouldn't need this
@@ -174,6 +172,11 @@ function Table() {
     sourceTd.textContent = source;
   };
 
+  const deleteTableRow = (rowId) => {
+    const tableRow = document.getElementById(rowId);
+    tableRow.remove();
+  };
+
   // Helper
   function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -182,6 +185,7 @@ function Table() {
   return {
     createTableRow,
     updateRowData,
+    deleteTableRow,
     getTotalRows,
   };
 }
