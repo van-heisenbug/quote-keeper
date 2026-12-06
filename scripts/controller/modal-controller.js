@@ -14,6 +14,8 @@ function ModalController() {
           if (form.hasInputWithValue() && !confirmClose()) return;
 
           flushModalContents();
+        } else if (currentContentType === "table") {
+          flushTrashedQuotesModal();
         }
       }
 
@@ -22,7 +24,9 @@ function ModalController() {
         if (currentContentType === "form") {
           if (form.hasInputWithValue() && !confirmClose()) return;
 
-          flushModalContents();
+          flushModalContents(); // TODO - need to rename this
+        } else if (currentContentType === "table") {
+          flushTrashedQuotesModal();
         }
       }
     });
@@ -36,6 +40,8 @@ function ModalController() {
         if (form.hasInputWithValue() && !confirmClose()) return;
 
         flushModalContents();
+      } else if (currentContentType === "table") {
+        flushTrashedQuotesModal();
       }
     });
 
@@ -48,6 +54,7 @@ function ModalController() {
     });
   };
 
+  // TODO, this only takes into account the form
   function flushModalContents() {
     // Explicitly remove click listener from the form
     formController.removeFormListeners();
@@ -57,6 +64,10 @@ function ModalController() {
 
     // Update the form's created state to false
     form.purgeForm(); // TODO - Will review if this is useful
+  }
+
+  function flushTrashedQuotesModal() {
+    modal.close();
   }
 
   // Returns Boolean
