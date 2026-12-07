@@ -29,3 +29,7 @@ lock.releaseLock();
 <!-- Will check this code later -->
 
 TODO - Need to rename my modal variable in modal-dom because browser appears to also use modal and failing to import modal-dom.js causes my code to grab window.modal
+
+I remembered I was using an array method that returns -1 if no match found
+
+# It was likely the findIndex - Make sure to remind me
