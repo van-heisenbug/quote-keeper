@@ -113,6 +113,8 @@ function FormController() {
     const newTableRow = table.createTableRow(newQuoteEntry);
 
     tableDom.tableBody.appendChild(newTableRow);
+
+    form.clearFormFields();
   }
 
   function editExistingQuote(originalQuote) {
@@ -166,6 +168,8 @@ function FormController() {
     // Right now, I am only using the clone details rather than the actual internally saved quote
     // quoteClone matches the record anyways
     table.updateRowData(quoteClone);
+
+    form.clearFormFields();
   }
 
   return { attachFormListeners, removeFormListeners };

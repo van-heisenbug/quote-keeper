@@ -23,6 +23,31 @@
   text-wrap: balance;
 }
 
+.random-quote__word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.3em);
+  animation: word-in 400ms ease-out forwards;
+  animation-delay: calc(
+    var(--i) * 70ms
+  ); /* each word starts a little later than the one before */
+}
+
+@keyframes word-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .random-quote__word {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 .random-quote__meta {
   display: flex;
   flex-wrap: wrap;

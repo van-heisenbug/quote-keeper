@@ -134,7 +134,11 @@ function Form() {
   };
 
   // Helper
-  const formatFormTitle = () => {};
+  const clearFormFields = () => {
+    if (isCreated) {
+      formDom.getFormInputFields().forEach((input) => (input.value = ""));
+    }
+  };
 
   return {
     createForm,
@@ -142,6 +146,7 @@ function Form() {
     getState,
     getEmptyInputs,
     hasInputWithValue,
+    clearFormFields,
   };
 }
 

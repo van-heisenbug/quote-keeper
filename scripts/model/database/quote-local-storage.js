@@ -72,7 +72,10 @@ function QuoteLocalStorage() {
     localStorage.setItem(LOCAL_STORAGE_KEY, serializedQuoteRecord);
   };
 
-  const removeAllQuotes = () => localStorage.removeItem(LOCAL_STORAGE_KEY);
+  const removeAllQuotes = () => {
+    localStorage.removeItem(LOCAL_STORAGE_KEY);
+    currentQuoteRecord = [];
+  };
 
   /* HELPER */
   function isValidObject(value) {

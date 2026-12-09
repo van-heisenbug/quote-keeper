@@ -1,4 +1,5 @@
 import quoteLocalStorage from "../model/database/quote-local-storage.js";
+import randomQuote from "../view/random-quote.js";
 import tableController from "./table-controller.js";
 
 function DeleteAllQuotesController() {
@@ -23,6 +24,11 @@ function DeleteAllQuotesController() {
 
       // Wipe out table rows
       tableController.deleteAllRows();
+
+      // Removes random quote displayed
+      randomQuote.clearDisplay();
+
+      randomQuote.displayNoQuoteAvailable();
     });
   };
 
